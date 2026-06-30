@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "DisQuest — Auto Discord Quest",
+  "version": "1.0.2",
+  "description": "Tool Auto Completed Discord Quest",
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "action": {
+    "default_title": "DisQuest",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/disquest-logo.png"],
+      "matches": ["https://discord.com/*", "https://canary.discord.com/*"]
+    }
+  ],
+  "permissions": [
+    "declarativeNetRequestWithHostAccess",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://*.discord.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://discord.com/*", "https://canary.discord.com/*"],
+      "js": ["quest-home.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://discord.com/*", "https://canary.discord.com/*"],
+      "js": ["user-agent-override.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}
